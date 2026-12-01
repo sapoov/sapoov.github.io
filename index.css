@@ -1,0 +1,12 @@
+h1 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.section {
+  margin: 0 2em 1em;
+}
+
+dd {
+  margin-inline-start: 2em;
+}

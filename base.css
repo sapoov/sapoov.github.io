@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "ETBookOT";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/etbookot-roman-webfont.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "ETBookOT";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/etbookot-bold-webfont.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "ETBookOT";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/etbookot-italic-webfont.woff2") format("woff2");
+}
+
+body {
+  --page-fg: #222;
+  --page-bg: #fff;
+  --link-fg: #16d;
+  --muted-fg: #555;
+
+  max-width: 64ch;
+  margin: 0 auto;
+  padding: 1em 1em 10em;
+  font-family: "ETBookOT", Garamond, Baskerville, serif;
+  line-height: 1.4;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  color: var(--page-fg);
+  background-color: var(--page-bg);
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    --page-fg: #ddd;
+    --page-bg: #222;
+    --link-fg: #5af;
+    --muted-fg: #bbb;
+  }
+}
+
+a,
+a:visited {
+  color: var(--link-fg);
+  text-underline-offset: 0.1em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.muted {
+  color: var(--muted-fg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-style: italic;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+}
