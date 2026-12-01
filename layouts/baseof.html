@@ -5,7 +5,9 @@
     <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
-    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    {{ $favicon := resources.FromString "favicon.svg" (readFile "static/favicon.svg") | fingerprint "sha256" }}
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{{ $favicon.RelPermalink }}">
+    <link rel="mask-icon" href="{{ $favicon.RelPermalink }}" color="#000000">
     <link rel="stylesheet" href="{{ "base.css" | relURL }}">
     {{ block "head" . }}{{ end }}
 </head>

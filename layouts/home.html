@@ -3,29 +3,25 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saaleh Poovathumkadavil">
     <meta property="og:description" content="saaleh's personal website">
-    <link rel="mask-icon" href="{{ "favicon.svg" | relURL }}" color="#000000">
-    {{ with (site.GetPage "/blog").OutputFormats.Get "RSS" }}
+    {{ with (site.GetPage "/posts").OutputFormats.Get "RSS" }}
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">
     {{ end }}
     <link rel="stylesheet" href="{{ "index.css" | relURL }}">
 {{ end }}
 
 {{ define "main" }}
-    {{/* Based on azdavis' personal website. */}}
     <h1>name</h1>
-    <div class="section">sal poovathumkadavil</div>
+    <div class="section">saaleh poovathumkadavil</div>
     <h1>introduction</h1>
-    <div class="section">sal is a computer science + data science + mathematics student at Saint Louis University. he is interested in software development, operating systems, data analytics, databases, and much more.</div>
+    <div class="section">hello, i'm saaleh, a computer science + data science + mathematics student at Saint Louis University. i am interested in software development, operating systems, data analytics, databases, and much more.</div>
     <h1>links</h1>
     <dl class="section">
         <dt>
-            <a href="{{ (site.GetPage "/blog").RelPermalink }}">blog</a>
+            <a href="{{ (site.GetPage "/posts").RelPermalink }}">posts</a>
         </dt>
-        <dd>written word.</dd>
         <dt>
             <a href="https://github.com/spoovathumkadavil">github</a>
         </dt>
-        <dd>maintained repositories.</dd>
         <dt>
             <a href="https://linkedin.com/in/sapoov">linkedin</a>
         </dt>

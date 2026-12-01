@@ -1,6 +1,6 @@
 baseURL = "/"
 defaultContentLanguage = "en"
-title = "sal p"
+title = "saaleh p"
 disableKinds = ["taxonomy", "term"]
 
 [outputs]

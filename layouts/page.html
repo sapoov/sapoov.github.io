@@ -7,9 +7,12 @@
                 <h1>{{ .Title }}</h1>
                 {{ .Content }}
             </div>
-            {{ $sourcePath := path.Join "content" .File.Path }}
-            {{ $publicPath := path.Join "blog/posts" .File.LogicalName }}
-            {{ $source := resources.FromString $publicPath (readFile $sourcePath) }}
+            {{ $markdown := readFile (path.Join "content" .File.Path) }}
+            {{ $source := resources.FromString (path.Join "source" .File.Path) $markdown }}
+            {{ with .Params.legacy_source }}
+                {{ $legacySource := resources.FromString . $markdown }}
+                {{ $legacySource.Publish }}
+            {{ end }}
             <p><a id="post-source" href="{{ $source.RelPermalink }}">Markdown source</a></p>
         </article>
     </main>
