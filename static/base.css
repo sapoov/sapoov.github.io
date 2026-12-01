@@ -26,36 +26,29 @@
   src: url("fonts/etbookot-italic-webfont.woff2") format("woff2");
 }
 
-body {
-  --page-fg: #222;
-  --page-bg: #fff;
-  --link-fg: #16d;
-  --muted-fg: #555;
+:root {
+  --paper: #faf4ed;
+  --ink: #111111;
+  --muted: #6e6a86;
+  --hair: #c9c2bb;
+}
 
+body {
   max-width: 64ch;
   margin: 0 auto;
   padding: 1em 1em 10em;
   font-family: "ETBookOT", Garamond, Baskerville, serif;
   line-height: 1.4;
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
-  color: var(--page-fg);
-  background-color: var(--page-bg);
+  color: var(--ink);
+  background-color: var(--paper);
   hyphens: auto;
   text-wrap: pretty;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    --page-fg: #ddd;
-    --page-bg: #222;
-    --link-fg: #5af;
-    --muted-fg: #bbb;
-  }
-}
-
 a,
 a:visited {
-  color: var(--link-fg);
+  color: var(--ink);
   text-underline-offset: 0.1em;
 }
 
@@ -64,7 +57,12 @@ a:hover {
 }
 
 .muted {
-  color: var(--muted-fg);
+  color: var(--muted);
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--hair);
 }
 
 #post-list ol {
