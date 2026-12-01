@@ -1,0 +1,16 @@
+{{ define "main" }}
+    {{ partial "home-link.html" . }}
+    <main>
+        <article id="post">
+            <p><a href="{{ .CurrentSection.RelPermalink }}">all posts</a></p>
+            <div id="post-content">
+                <h1>{{ .Title }}</h1>
+                {{ .Content }}
+            </div>
+            {{ $sourcePath := path.Join "content" .File.Path }}
+            {{ $publicPath := path.Join "blog/posts" .File.LogicalName }}
+            {{ $source := resources.FromString $publicPath (readFile $sourcePath) }}
+            <p><a id="post-source" href="{{ $source.RelPermalink }}">Markdown source</a></p>
+        </article>
+    </main>
+{{ end }}

@@ -1,0 +1,8 @@
+baseURL = "/"
+defaultContentLanguage = "en"
+title = "sal p"
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+home = ["HTML"]
+section = ["HTML", "RSS"]

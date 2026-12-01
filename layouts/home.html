@@ -1,24 +1,17 @@
-<!-- based on azdavis' personal website -->
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>sal p</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+{{ define "head" }}
     <meta name="description" content="saaleh's personal website">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saaleh Poovathumkadavil">
     <meta property="og:description" content="saaleh's personal website">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="mask-icon" href="/favicon.svg" color="#000000">
-    <link rel="alternate icon" type="image/png" href="/favicon.png">
-    <link rel="apple-touch-icon" href="/favicon.png">
-    <link rel="alternate" type="application/atom+xml" href="/posts/feed.xml">
-    <link rel="stylesheet" href="/base.css">
-    <link rel="stylesheet" href="/index.css">
-</head>
-<body>
+    <link rel="mask-icon" href="{{ "favicon.svg" | relURL }}" color="#000000">
+    {{ with (site.GetPage "/blog").OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">
+    {{ end }}
+    <link rel="stylesheet" href="{{ "index.css" | relURL }}">
+{{ end }}
+
+{{ define "main" }}
+    {{/* Based on azdavis' personal website. */}}
     <h1>name</h1>
     <div class="section">sal poovathumkadavil</div>
     <h1>introduction</h1>
@@ -26,7 +19,7 @@
     <h1>links</h1>
     <dl class="section">
         <dt>
-            <a href="/blog/">blog</a>
+            <a href="{{ (site.GetPage "/blog").RelPermalink }}">blog</a>
         </dt>
         <dd>written word.</dd>
         <dt>
@@ -39,5 +32,4 @@
     </dl>
     <h1>contact</h1>
     <div class="section">saaleh.poovathumkadavil@slu.edu</div>
-</body>
-</html>
+{{ end }}

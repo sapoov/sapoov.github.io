@@ -1,0 +1,23 @@
+{{ define "head" }}
+    <script src="{{ "legacy-blog-link.js" | relURL }}" defer></script>
+{{ end }}
+
+{{ define "main" }}
+    {{ partial "home-link.html" . }}
+    <main>
+        <section id="post-list">
+            <h1>{{ .Title }}</h1>
+            <ol role="list">
+                {{ range $index, $post := .RegularPages.ByDate.Reverse }}
+                <li>
+                    <span class="muted">{{ printf "%02d" (add $index 1) }}</span>
+                    <a href="{{ $post.RelPermalink }}" data-post="{{ $post.File.ContentBaseName }}">{{ $post.LinkTitle }}</a>
+                    {{ if not $post.Date.IsZero }}
+                    <time class="muted" datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "01.02.06" }}</time>
+                    {{ end }}
+                </li>
+                {{ end }}
+            </ol>
+        </section>
+    </main>
+{{ end }}
