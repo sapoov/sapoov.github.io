@@ -1,5 +1,5 @@
 HUGO ?= hugo
-TYPST ?= typst
+BLOG_SRC ?= blog
 PYTHON ?= python3
 BASE_URL ?= /
 
@@ -9,7 +9,7 @@ build: posts
 	$(HUGO) --panicOnWarning --cleanDestinationDir --baseURL "$(BASE_URL)"
 
 posts:
-	$(PYTHON) scripts/build_posts.py --typst "$(TYPST)"
+	$(PYTHON) scripts/build_posts.py --typst "$(BLOG_SRC)"
 
 serve: posts
 	$(HUGO) server --renderToMemory --disableFastRender
