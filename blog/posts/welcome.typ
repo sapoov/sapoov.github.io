@@ -3,8 +3,8 @@
 #show: article.with(
   title: "Welcome",
   date: "2026-12-01",
-  aliases: ("/blog/welcome/",),
-  legacy-sources: ("blog/posts/welcome.md", "source/posts/welcome.md"),
+  time: "11:00:00",
+  aliases: ("/blog/welcome/",)
 )
 
 Good to see you!

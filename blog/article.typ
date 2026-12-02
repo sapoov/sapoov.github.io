@@ -3,6 +3,12 @@
 #let muted = rgb("#6e6a86")
 #let hair = rgb("#c9c2bb")
 
+#let text-width = 128mm
+#let left-margin = 24mm
+#let note-width = 67mm
+#let note-gap = 6mm
+#let right-margin = note-gap + note-width + 10mm
+
 #let hairline() = context if target() == "html" {
   html.elem("hr")
 } else {
@@ -13,6 +19,7 @@
 #let article(
   title: "",
   date: none,
+  time: none,
   author: "",
   subtitle: none,
   description: "",
@@ -23,6 +30,7 @@
   [#metadata((
     title: title,
     date: date,
+    time: time,
     author: author,
     subtitle: subtitle,
     description: description,
@@ -36,9 +44,10 @@
     body
   } else {
     set page(
-      paper: "a4",
+      width: left-margin + text-width + right-margin,
+      height: 297mm,
       fill: paper,
-      margin: (left: 24mm, right: 63mm, top: 24mm, bottom: 23mm),
+      margin: (left: left-margin, right: right-margin, top: 24mm, bottom: 23mm),
       footer: context {
         set text(size: 9pt, fill: muted)
         smallcaps(title)
@@ -56,7 +65,7 @@
     if subtitle != none {
       block(text(size: 13pt, fill: muted, subtitle))
     }
-    if author != "" or date != none {
+    if author != "" or date != none or time != none {
       block(text(size: 9pt, fill: muted, (author, date).filter(
         item => item != none and item != "",
       ).join(" · ")))
@@ -71,7 +80,7 @@
   context if target() == "html" {
     html.elem("aside", attrs: (class: "sidenote"), note)
   } else {
-    place(right, dx: 53mm, block(width: 47mm, text(size: 9pt, fill: muted, note)))
+    place(right, dx: note-gap + note-width, block(width: note-width, text(size: 9pt, fill: muted, note)))
   }
 }
 

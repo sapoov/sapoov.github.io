@@ -7,10 +7,11 @@
     <main>
         <section id="post-list">
             <h1>{{ .Title }}</h1>
-            <ol role="list">
-                {{ range $index, $post := .RegularPages.ByDate.Reverse }}
+            {{ $posts := (.RegularPages.ByParam "sort_timestamp").Reverse }}
+            <ol role="list" reversed>
+                {{ range $index, $post := $posts }}
                 <li>
-                    <span class="muted">{{ printf "%02d" (add $index 1) }}</span>
+                    <span class="muted">{{ printf "%02d" (sub (len $posts) $index) }}</span>
                     <a href="{{ $post.RelPermalink }}" data-post="{{ $post.File.ContentBaseName }}">{{ $post.LinkTitle }}</a>
                     {{ if not $post.Date.IsZero }}
                     <time class="muted" datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "01.02.06" }}</time>

@@ -31,12 +31,17 @@
   --ink: #111111;
   --muted: #6e6a86;
   --hair: #c9c2bb;
+  --reading-width: 49rem;
+  --sidenote-width: 15rem;
+  --sidenote-gap: 1.5rem;
 }
 
 body {
-  max-width: 64ch;
+  --page-gutter: 1em;
+
+  max-width: calc(var(--reading-width) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 1em 1em 10em;
+  padding: 1em var(--page-gutter) 10em;
   font-family: "ETBookOT", Garamond, Baskerville, serif;
   line-height: 1.4;
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
@@ -68,17 +73,16 @@ hr {
 .sidenote {
   color: var(--muted);
   font-size: 0.85em;
-  border-inline-start: 1px solid var(--hair);
-  padding-inline-start: 0.75em;
   margin-block: 0.75em;
 }
 
-@media (min-width: 75rem) {
+/* 49rem of text plus twice the 15rem note, 1.5rem gap, and 1.5rem edge clearance. */
+@media (min-width: 85rem) {
   .sidenote {
     float: right;
     clear: right;
-    width: 12rem;
-    margin-inline-end: -13.5rem;
+    width: var(--sidenote-width);
+    margin-inline-end: calc(-1 * (var(--sidenote-width) + var(--sidenote-gap)));
     margin-block-start: 0;
   }
 }

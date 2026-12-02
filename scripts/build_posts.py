@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 import subprocess
-from datetime import date
+from datetime import date, time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -27,6 +27,7 @@ def render_post(source, typst, work_dir):
     metadata = json.loads(metadata)
     if not metadata.get("title"):
         raise ValueError(f"{source.name} requires a title")
+    sort_timestamp = None
     if source.stem != "_index":
         published = metadata.get("date")
         try:
@@ -35,6 +36,17 @@ def render_post(source, typst, work_dir):
             raise ValueError(f"{source.name} requires a date in YYYY-MM-DD format") from error
         if not valid_date:
             raise ValueError(f"{source.name} requires a date in YYYY-MM-DD format")
+
+        post_time = metadata.get("time")
+        if post_time is None:
+            sort_timestamp = f"{published}T00:00:00"
+        else:
+            try:
+                if not re.fullmatch(r"[0-9]{2}:[0-9]{2}(?::[0-9]{2})?", post_time):
+                    raise ValueError("invalid time format")
+                sort_timestamp = f"{published}T{time.fromisoformat(post_time).isoformat()}"
+            except (TypeError, ValueError) as error:
+                raise ValueError(f"{source.name} requires a time in HH:MM or HH:MM:SS format") from error
 
     output = work_dir / source.with_suffix(".html").name
     subprocess.run([typst, "compile", *options, str(source), str(output)], check=True)
@@ -52,6 +64,8 @@ def render_post(source, typst, work_dir):
         for key in ("author", "subtitle", "legacy_sources")
         if metadata.get(key)
     }
+    if sort_timestamp is not None:
+        front_matter["params"]["sort_timestamp"] = sort_timestamp
     output.write_text(
         json.dumps(front_matter, ensure_ascii=False) + "\n\n" + body[1] + "\n",
         encoding="utf-8",
