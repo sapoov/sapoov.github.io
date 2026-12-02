@@ -10,10 +10,10 @@
                 {{ .Content }}
             </div>
             {{ $filename := printf "%s.typ" .File.ContentBaseName }}
-            {{ $typst := readFile (path.Join "typst/posts" $filename) }}
+            {{ $typst := readFile (path.Join "blog/posts" $filename) }}
             {{ $source := resources.FromString (path.Join "source/posts" $filename) $typst }}
             {{ $sourceURL := $source.RelPermalink }}
-            {{ (resources.FromString "source/article.typ" (readFile "typst/article.typ")).Publish }}
+            {{ (resources.FromString "source/article.typ" (readFile "blog/article.typ")).Publish }}
             {{ range .Params.legacy_sources }}
                 {{ $notice := printf "This post is now written in Typst.\n\n[Typst source](%s)\n" $sourceURL }}
                 {{ (resources.FromString . $notice).Publish }}
