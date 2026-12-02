@@ -1,7 +1,11 @@
 baseURL = "/"
 defaultContentLanguage = "en"
 title = "saaleh p"
+contentDir = ".build/content"
 disableKinds = ["taxonomy", "term"]
+
+[security]
+allowContent = ['! ^text/org$']
 
 [outputs]
 home = ["HTML"]

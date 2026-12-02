@@ -65,6 +65,24 @@ hr {
   border-block-start: 1px solid var(--hair);
 }
 
+.sidenote {
+  color: var(--muted);
+  font-size: 0.85em;
+  border-inline-start: 1px solid var(--hair);
+  padding-inline-start: 0.75em;
+  margin-block: 0.75em;
+}
+
+@media (min-width: 75rem) {
+  .sidenote {
+    float: right;
+    clear: right;
+    width: 12rem;
+    margin-inline-end: -13.5rem;
+    margin-block-start: 0;
+  }
+}
+
 #post-list ol {
   list-style: none;
 }

@@ -5,15 +5,20 @@
             <p><a href="{{ .CurrentSection.RelPermalink }}">all posts</a></p>
             <div id="post-content">
                 <h1>{{ .Title }}</h1>
+                {{ with .Params.subtitle }}<p class="muted">{{ . }}</p>{{ end }}
+                {{ with .Params.author }}<p class="muted">{{ . }}</p>{{ end }}
                 {{ .Content }}
             </div>
-            {{ $markdown := readFile (path.Join "content" .File.Path) }}
-            {{ $source := resources.FromString (path.Join "source" .File.Path) $markdown }}
-            {{ with .Params.legacy_source }}
-                {{ $legacySource := resources.FromString . $markdown }}
-                {{ $legacySource.Publish }}
+            {{ $filename := printf "%s.typ" .File.ContentBaseName }}
+            {{ $typst := readFile (path.Join "typst/posts" $filename) }}
+            {{ $source := resources.FromString (path.Join "source/posts" $filename) $typst }}
+            {{ $sourceURL := $source.RelPermalink }}
+            {{ (resources.FromString "source/article.typ" (readFile "typst/article.typ")).Publish }}
+            {{ range .Params.legacy_sources }}
+                {{ $notice := printf "This post is now written in Typst.\n\n[Typst source](%s)\n" $sourceURL }}
+                {{ (resources.FromString . $notice).Publish }}
             {{ end }}
-            <p><a id="post-source" href="{{ $source.RelPermalink }}">Markdown source</a></p>
+            <p><a id="post-source" href="{{ $sourceURL }}">Typst source</a></p>
         </article>
     </main>
 {{ end }}
