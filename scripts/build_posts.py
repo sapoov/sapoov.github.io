@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-TYPST_ROOT = ROOT / "typst"
+TYPST_ROOT = ROOT / "blog"
 POSTS = TYPST_ROOT / "posts"
 BUILD = ROOT / ".build"
 CONTENT = BUILD / "content" / "posts"
