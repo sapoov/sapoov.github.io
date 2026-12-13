@@ -1,8 +1,8 @@
 {{ define "head" }}
-    <meta name="description" content="saaleh's personal website">
+    <meta name="description" content="Saaleh's Personal Website">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saaleh Poovathumkadavil">
-    <meta property="og:description" content="saaleh's personal website">
+    <meta property="og:description" content="Saaleh's Personal Website">
     {{ with (site.GetPage "/posts").OutputFormats.Get "RSS" }}
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">
     {{ end }}
@@ -10,22 +10,61 @@
 {{ end }}
 
 {{ define "main" }}
-    <h1>name</h1>
-    <div class="section">Saaleh Poovathumkadavil</div>
-    <h1>introduction</h1>
-    <div class="section">Hello, I'm Saaleh, a Computer Science + Data Science + Mathematics student at Saint Louis University. I am interested in Software Development, Operating Systems, Data Analytics, Databases, and much more.</div>
-    <h1>links</h1>
-    <dl class="section">
-        <dt>
-            <a href="{{ (site.GetPage "/posts").RelPermalink }}">posts</a>
-        </dt>
-        <dt>
-            <a href="https://github.com/sapoov">github</a>
-        </dt>
-        <dt>
-            <a href="https://linkedin.com/in/sapoov">linkedin</a>
-        </dt>
-    </dl>
-    <h1>contact</h1>
-    <div class="section">saaleh.poovathumkadavil@slu.edu</div>
+    {{ $section := site.GetPage "/posts" }}
+    {{ $posts := $section.RegularPages.ByDate.Reverse }}
+    {{ $featured := where $posts "Params.tags" "intersect" (slice "featured") }}
+    {{ $recent := first 3 (complement $featured $posts) }}
+
+    <main>
+        <h1>Name</h1>
+        <div class="section">Saaleh Poovathumkadavil</div>
+        
+        <h1>Introduction</h1>
+        <div class="section">Hello, I'm Saaleh, a Computer Science + Data Science + Mathematics student at Saint Louis University. I am interested in Software Development, Operating Systems, Data Analytics, Databases, and much more.</div>
+
+        {{ with $featured }}
+        <section class="home-section" aria-labelledby="featured-heading">
+            <h2 id="featured-heading">Featured</h2>
+            <ul class="featured-projects section" role="list">
+                {{ range . }}
+                <li>
+                    <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+                    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+                </li>
+                {{ end }}
+            </ul>
+        </section>
+        {{ end }}
+
+        <h1>Links</h1>
+        <dl class="section">
+            <dt>
+                <a href="https://github.com/sapoov">github</a>
+            </dt>
+            <dt>
+                <a href="https://linkedin.com/in/sapoov">linkedin</a>
+            </dt>
+        </dl>
+
+        <section class="home-section" aria-labelledby="writing-heading">
+            <h2 id="writing-heading">Recent Writing</h2>
+            {{ with $recent }}
+            <ul class="recent-posts section" role="list">
+                {{ range . }}
+                <li>
+                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                    {{ if not .Date.IsZero }}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                    {{ end }}
+                    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+                </li>
+                {{ end }}
+            </ul>
+            {{ end }}
+            <a class="all-posts" href="{{ $section.RelPermalink }}">All posts</a>
+        </section>
+
+        <h1>Contact</h1>
+        <div class="section"><a href="mailto:saaleh.poovathumkadavil@slu.edu">saaleh.poovathumkadavil@slu.edu</a></div>
+    </main>
 {{ end }}

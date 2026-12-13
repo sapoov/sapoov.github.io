@@ -1,15 +1,14 @@
 HUGO ?= hugo
-TYPST ?= typst
-PYTHON ?= python3
 BASE_URL ?= /
+TITLE ?= new-post
 
-.PHONY: build posts serve
+.PHONY: build serve new-post
 
-build: posts
+build:
 	$(HUGO) --panicOnWarning --cleanDestinationDir --baseURL "$(BASE_URL)"
 
-posts:
-	$(PYTHON) scripts/build_posts.py --typst "$(TYPST)"
+serve:
+	$(HUGO) server --buildDrafts --renderToMemory --disableFastRender
 
-serve: posts
-	$(HUGO) server --renderToMemory --disableFastRender
+new-post:
+	$(HUGO) new content/posts/$(TITLE).md

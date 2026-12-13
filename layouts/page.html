@@ -9,16 +9,9 @@
                 {{ with .Params.author }}<p class="muted">{{ . }}</p>{{ end }}
                 {{ .Content }}
             </div>
-            {{ $filename := printf "%s.typ" .File.ContentBaseName }}
-            {{ $typst := readFile (path.Join "blog/posts" $filename) }}
-            {{ $source := resources.FromString (path.Join "source/posts" $filename) $typst }}
-            {{ $sourceURL := $source.RelPermalink }}
-            {{ (resources.FromString "source/article.typ" (readFile "blog/article.typ")).Publish }}
-            {{ range .Params.legacy_sources }}
-                {{ $notice := printf "This post is now written in Typst.\n\n[Typst source](%s)\n" $sourceURL }}
-                {{ (resources.FromString . $notice).Publish }}
-            {{ end }}
-            <p><a id="post-source" href="{{ $sourceURL }}">Typst source</a></p>
+            {{ $markdown := readFile .File.Filename }}
+            {{ $source := resources.FromString (path.Join "source" .File.Path) $markdown }}
+            <p><a id="post-source" href="{{ $source.RelPermalink }}">Markdown source</a></p>
         </article>
     </main>
 {{ end }}

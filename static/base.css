@@ -29,6 +29,7 @@
 :root {
   --paper: #faf4ed;
   --ink: #111111;
+  --accent: #66345d;
   --muted: #6e6a86;
   --hair: #c9c2bb;
   --reading-width: 49rem;
@@ -53,12 +54,21 @@ body {
 
 a,
 a:visited {
-  color: var(--ink);
+  color: var(--accent);
   text-underline-offset: 0.1em;
 }
 
 a:hover {
   text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+time {
+  color: var(--accent);
 }
 
 .muted {

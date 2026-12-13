@@ -1,21 +1,28 @@
 # Portfolio
 
-Install Hugo 0.171.0 or newer, Typst 0.15.1 or newer, Python 3, and Make. Run commands from the project root.
+Install Hugo 0.171.0 or newer and Make. Run commands from the project root.
 
-Create a file such as `typst/posts/my-post.typ`. Its filename sets the URL, and its date controls where it appears in the newest-first list at `/posts/`.
+Create a file such as `content/posts/my-post.md`. Its filename sets the URL, and its date controls where it appears in the newest-first list at `/posts/`. Use a timestamp to order posts published on the same day.
 
-```typst
-#import "../article.typ": article, sidenote
-
-#show: article.with(title: "My post", date: "2026-12-01")
+```markdown
+---
+title: My post
+date: 2026-12-01T12:00:00-06:00
+---
 
 Write your post here.
 
-#sidenote(1)[An optional margin note.]
+{{< sidenote 1 >}}An optional margin note.{{< /sidenote >}}
 ```
 
-- Run `make serve` to compile the posts and start Hugo's preview server. After editing a Typst file, run `make posts` in a second terminal to refresh the preview.
-- Run `make build BASE_URL=https://example.com/` to build into `public/`. The Typst-to-HTML step writes intermediate files under `.build/`.
-- Run `typst compile --root typst typst/posts/my-post.typ /tmp/my-post.pdf` to render a paged article.
+The homepage lists the three newest posts without the `featured` tag under Recent Writing. To move a post to Featured, add the following to its front matter. Set `description` to a short preview for either section.
 
-For GitHub Pages, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. When you push to `main`, the workflow installs Hugo and Typst and runs `make build` with the Pages URL.
+```yaml
+tags:
+  - featured
+```
+
+- Run `make serve` to preview the site, including draft posts. Hugo reloads the preview when you save a Markdown file.
+- Run `make build BASE_URL=https://example.com/` to build published posts into `public/`. Set `draft: false` when a post is ready to publish.
+
+For GitHub Pages, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. When you push to `main`, the workflow installs Hugo and runs `make build` with the Pages URL.
