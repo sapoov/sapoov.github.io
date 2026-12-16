@@ -4,6 +4,7 @@ date: 2026-12-16T10:00:00-06:00
 description: Database design and implementation for a music streaming and audio features analysis platform.
 tags:
   - featured
+  - project
 aliases:
   - /blog/music-database/
 ---

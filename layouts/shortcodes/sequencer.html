@@ -1,0 +1,77 @@
+{{ $id := printf "sequencer-%d" .Ordinal }}
+{{ $steps := seq 8 }}
+{{ $keys := slice
+    (dict "mode" "Major" "tonics" (slice "C" "D♭" "D" "E♭" "E" "F" "F♯" "G" "A♭" "A" "B♭" "B"))
+    (dict "mode" "Minor" "tonics" (slice "C" "C♯" "D" "E♭" "E" "F" "F♯" "G" "G♯" "A" "B♭" "B"))
+}}
+{{ $tracks := slice
+    (dict "voice" "kick" "label" "Kick" "pattern" (slice 1 5))
+    (dict "voice" "snare" "label" "Snare" "pattern" (slice 3 7))
+    (dict "voice" "hat" "label" "Hi-hat" "pattern" (slice 2 4 6 8))
+    (dict "voice" "bass" "label" "Bass" "pattern" (slice 1 4 6))
+}}
+<link rel="stylesheet" href="{{ "assets/posts/welcome/instrument.css" | relURL }}">
+<script src="{{ "assets/posts/welcome/sequencer.js" | relURL }}" type="module"></script>
+<section class="instrument sequencer" data-sequencer aria-label="Beat sequencer">
+    <div class="instrument-controls">
+        <button type="button" data-play disabled>Play</button>
+        <label for="{{ $id }}-key">Key</label>
+        <select id="{{ $id }}-key" data-key disabled>
+            {{ range $keys }}
+                {{ $mode := .mode }}
+                <optgroup label="{{ $mode }}">
+                    {{ range .tonics }}
+                        <option value="{{ . }} {{ lower $mode }}">{{ . }} {{ lower $mode }}</option>
+                    {{ end }}
+                </optgroup>
+            {{ end }}
+        </select>
+        <button type="button" data-sevenths aria-pressed="false" disabled>7th chords</button>
+    </div>
+    <div class="chord-pads" role="group" aria-label="Chords in the selected key">
+        {{ range $index, $name := slice "C" "Dm" "Em" "F" "G" "Am" "B°" }}
+            <button class="instrument-pad" type="button" data-chord aria-keyshortcuts="{{ add $index 1 }}" aria-pressed="{{ eq $index 0 }}" disabled>
+                <span data-degree>{{ index (slice "I" "ii" "iii" "IV" "V" "vi" "vii°") $index }}</span>
+                <span data-chord-name>{{ $name }}</span>
+            </button>
+        {{ end }}
+    </div>
+    <div class="sequencer-pattern">
+        {{ range $index, $degree := slice 0 4 5 3 }}
+            {{ $phrase := add $index 1 }}
+            <table data-bar aria-label="Phrase {{ $phrase }}">
+                <colgroup span="1"></colgroup>
+                <colgroup span="8"></colgroup>
+                <thead>
+                    <tr>
+                        <td class="sequencer-track"></td>
+                        <th scope="colgroup" colspan="8">Phrase {{ $phrase }}</th>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        {{ range $steps }}<th scope="col" data-beat>{{ . }}</th>{{ end }}
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range $tracks }}
+                        {{ $track := . }}
+                        <tr data-voice="{{ .voice }}">
+                            <th scope="row">{{ .label }}</th>
+                            {{ range $steps }}
+                                <td><button class="instrument-pad" type="button" data-pad aria-label="{{ $track.label }}, phrase {{ $phrase }}, step {{ . }}" aria-pressed="{{ in $track.pattern . }}" disabled></button></td>
+                            {{ end }}
+                        </tr>
+                    {{ end }}
+                    <tr>
+                        <th scope="row">Chord</th>
+                        {{ range $steps }}
+                            <td><button class="instrument-pad" type="button" data-chord-step="phrase {{ $phrase }}, step {{ . }}"{{ if in (slice 1 5) . }} data-default-degree="{{ $degree }}"{{ end }} aria-label="Empty chord, phrase {{ $phrase }}, step {{ . }}" disabled></button></td>
+                        {{ end }}
+                    </tr>
+                </tbody>
+            </table>
+        {{ end }}
+    </div>
+    <p class="instrument-status" data-status role="status"></p>
+    <noscript><p>Enable JavaScript to play the sequencer.</p></noscript>
+</section>

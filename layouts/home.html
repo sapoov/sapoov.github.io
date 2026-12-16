@@ -28,7 +28,10 @@
             <ul class="featured-projects section" role="list">
                 {{ range . }}
                 <li>
-                    <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+                    <div class="post-list-header">
+                        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+                        {{ partial "post-tags.html" . }}
+                    </div>
                     {{ with .Description }}<p>{{ . }}</p>{{ end }}
                 </li>
                 {{ end }}
@@ -52,10 +55,15 @@
             <ul class="recent-posts section" role="list">
                 {{ range . }}
                 <li>
-                    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-                    {{ if not .Date.IsZero }}
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-                    {{ end }}
+                    <div class="post-list-header">
+                        <div>
+                            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                            {{ if not .Date.IsZero }}
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+                            {{ end }}
+                        </div>
+                        {{ partial "post-tags.html" . }}
+                    </div>
                     {{ with .Description }}<p>{{ . }}</p>{{ end }}
                 </li>
                 {{ end }}

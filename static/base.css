@@ -109,6 +109,20 @@ hr {
   list-style: none;
 }
 
+.post-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75em;
+}
+
+.post-tags {
+  margin-inline-start: auto;
+  text-align: end;
+  overflow-wrap: anywhere;
+  font-size: 0.8em;
+}
+
 pre,
 code {
   font-family: "JetBrains Mono Nerd Font", monospace;
