@@ -26,6 +26,14 @@
   src: url("fonts/etbookot-italic-webfont.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "JetBrains Mono Nerd Font";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
+}
+
 :root {
   --paper: #faf4ed;
   --ink: #111111;
@@ -99,6 +107,11 @@ hr {
 
 #post-list ol {
   list-style: none;
+}
+
+pre,
+code {
+  font-family: "JetBrains Mono Nerd Font", monospace;
 }
 
 #post-content :not(pre) > code {
