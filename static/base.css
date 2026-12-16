@@ -101,6 +101,31 @@ hr {
   list-style: none;
 }
 
+#post-content :not(pre) > code {
+  font-size: 0.80em;
+}
+
+.table-figure {
+  margin: 1.5em 0;
+}
+
+.table-figure table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-figure :is(th, td) {
+  padding: 0.25em 0.5em;
+  border-block-end: 1px solid var(--hair);
+  text-align: start;
+}
+
+.table-figure figcaption {
+  margin-block-start: 0.5em;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
 h1,
 h2,
 h3,

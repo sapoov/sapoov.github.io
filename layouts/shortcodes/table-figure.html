@@ -1,0 +1,4 @@
+<figure class="table-figure">
+  {{ .Page.RenderString (dict "display" "block") .Inner }}
+  <figcaption>{{ .Get "caption" }}</figcaption>
+</figure>
