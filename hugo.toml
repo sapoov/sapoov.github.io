@@ -3,6 +3,13 @@ defaultContentLanguage = "en"
 title = "saaleh p"
 disableKinds = ["taxonomy", "term"]
 
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+inline = [['\(', '\)'], ['$', '$']]
+block = [['\[', '\]'], ['$$', '$$']]
+
 [security]
 allowContent = ['! ^text/org$']
 
