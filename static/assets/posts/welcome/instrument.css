@@ -69,7 +69,8 @@
   width: var(--track-label-width);
 }
 
-@container sequencer (min-width: 34rem) {
+/* Keep the two-phrase minimum at 544px when the site reduces its root font size. */
+@container sequencer (min-width: 544px) {
   .sequencer-pattern {
     grid-template-columns: minmax(0, calc(50% + var(--track-label-width) / 2)) minmax(0, 1fr);
   }
@@ -99,7 +100,7 @@
   width: 100%;
   height: clamp(1.5rem, 6vw, 2.25rem);
   padding: 0;
-  border: 1px solid #927e8e;
+  border: 1px solid var(--instrument-pad-border);
   border-radius: 0.2rem;
   background: var(--paper);
   color: var(--accent);

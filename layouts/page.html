@@ -2,10 +2,9 @@
     {{ partial "home-link.html" . }}
     <main>
         <article id="post">
-            <p><a href="{{ .CurrentSection.RelPermalink }}">all posts</a></p>
             <div id="post-content">
                 <h1>{{ .Title }}</h1>
-                {{ with .Date }}<p class="muted"><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time></p>{{ end }}
+                {{ if not .Date.IsZero }}<p>{{ partial "post-date.html" .Date }}</p>{{ end }}
                 {{ with .Params.subtitle }}<p class="muted">{{ . }}</p>{{ end }}
                 {{ with .Params.author }}<p class="muted">{{ . }}</p>{{ end }}
                 {{ .Content }}

@@ -1,3 +1,18 @@
+:root {
+  --paper: #faf4ed;
+  --ink: #111111;
+  --accent: #66345d;
+  --muted: #6e6a86;
+  --hair: #c9c2bb;
+  --link-underline: #989892;
+  --instrument-pad-border: #927e8e;
+
+  --section-heading-size: 2.3rem;
+  --page-width: 48rem;
+  --sidenote-width: 15rem;
+  --sidenote-gap: 1.5rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,7 +20,7 @@
 @font-face {
   font-family: "ETBookOT";
   font-style: normal;
-  font-weight: 400;
+  font-weight: normal;
   font-display: swap;
   src: url("fonts/etbookot-roman-webfont.woff2") format("woff2");
 }
@@ -13,7 +28,7 @@
 @font-face {
   font-family: "ETBookOT";
   font-style: normal;
-  font-weight: 700;
+  font-weight: bold;
   font-display: swap;
   src: url("fonts/etbookot-bold-webfont.woff2") format("woff2");
 }
@@ -21,7 +36,7 @@
 @font-face {
   font-family: "ETBookOT";
   font-style: italic;
-  font-weight: 400;
+  font-weight: normal;
   font-display: swap;
   src: url("fonts/etbookot-italic-webfont.woff2") format("woff2");
 }
@@ -29,40 +44,50 @@
 @font-face {
   font-family: "JetBrains Mono Nerd Font";
   font-style: normal;
-  font-weight: 500;
+  font-weight: normal;
   font-display: swap;
   src: url("fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
 }
 
-:root {
-  --paper: #faf4ed;
-  --ink: #111111;
-  --accent: #66345d;
-  --muted: #6e6a86;
-  --hair: #c9c2bb;
-  --reading-width: 49rem;
-  --sidenote-width: 15rem;
-  --sidenote-gap: 1.5rem;
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   --page-gutter: 1em;
 
-  max-width: calc(var(--reading-width) + 2 * var(--page-gutter));
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 1em var(--page-gutter) 10em;
+  padding: 4em var(--page-gutter);
   font-family: "ETBookOT", Garamond, Baskerville, serif;
   line-height: 1.4;
-  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
   color: var(--ink);
   background-color: var(--paper);
   hyphens: auto;
   text-wrap: pretty;
 }
 
-a,
-a:visited {
-  color: var(--accent);
+@media (max-width: 786px) {
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    padding-block: 2em;
+  }
+}
+
+main {
+  font-size: 1.4rem;
+}
+
+a[href] {
+  color: inherit;
+  text-decoration-color: var(--link-underline);
+  text-decoration-line: underline;
   text-underline-offset: 0.1em;
 }
 
@@ -77,6 +102,17 @@ a:focus-visible {
 
 time {
   color: var(--accent);
+}
+
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+  margin-block-end: 1em;
+}
+
+.all-posts {
+  font-size: 1rem;
 }
 
 .muted {
@@ -94,7 +130,7 @@ hr {
   margin-block: 0.75em;
 }
 
-/* 49rem of text plus twice the 15rem note, 1.5rem gap, and 1.5rem edge clearance. */
+/* 48rem page plus 18.5rem on each side for the note, gap, and edge clearance. */
 @media (min-width: 85rem) {
   .sidenote {
     float: right;
@@ -105,8 +141,20 @@ hr {
   }
 }
 
-#post-list ol {
+.link-list {
+  margin: 1.3em 0;
+  padding: 0;
   list-style: none;
+}
+
+.link-list li + li {
+  margin-block-start: 0.5em;
+}
+
+.link-list time {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+  font-size: 0.8em;
 }
 
 .post-list-header {
@@ -153,6 +201,17 @@ code {
   font-size: 0.85em;
 }
 
+h1 {
+  margin: 0 0 0.5em;
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+h2 {
+  font-size: var(--section-heading-size);
+  line-height: 1.2;
+}
+
 h1,
 h2,
 h3,
@@ -164,6 +223,7 @@ h6 {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-weight: normal;
 }

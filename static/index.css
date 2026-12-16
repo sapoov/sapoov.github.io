@@ -1,49 +1,15 @@
-h1 {
-  margin: 0;
-  font-size: 1em;
-}
-
-.section {
-  margin: 0 2em 1em;
+.site-name {
+  font-style: normal;
 }
 
 .home-section {
-  margin-block: 1.5em;
+  margin-block-start: 3.9rem;
 }
 
 .home-section h2 {
-  margin: 0 0 0.45em;
-  font-size: 1em;
-}
-
-.featured-projects,
-.recent-posts {
-  padding: 0;
-  list-style: none;
-}
-
-.featured-projects li + li,
-.recent-posts li + li {
-  margin-block-start: 0.5em;
-}
-
-.featured-projects h3 {
   margin: 0;
-  font-size: 0.95em;
 }
 
-.featured-projects p,
-.recent-posts p {
+.home-section .link-list p {
   margin: 0.15em 0 0;
-  margin-inline-start: 1em;
-}
-
-.recent-posts time {
-  display: inline-block;
-  margin-inline-start: 0.5em;
-  font-size: 0.8em;
-}
-
-.all-posts {
-  font-size: 0.85em;
 }

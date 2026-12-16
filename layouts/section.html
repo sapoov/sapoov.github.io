@@ -8,15 +8,13 @@
         <section id="post-list">
             <h1>{{ .Title }}</h1>
             {{ $posts := .RegularPages.ByDate.Reverse }}
-            <ol role="list" reversed>
+            <ol class="link-list" role="list" reversed>
                 {{ range $index, $post := $posts }}
                 <li class="post-list-header">
                     <div>
                         <span class="muted">{{ printf "%02d" (sub (len $posts) $index) }}</span>
                         <a href="{{ $post.RelPermalink }}" data-post="{{ $post.File.ContentBaseName }}">{{ $post.LinkTitle }}</a>
-                        {{ if not $post.Date.IsZero }}
-                        <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "01.02.06" }}</time>
-                        {{ end }}
+                        {{ partial "post-date.html" $post.Date }}
                     </div>
                     {{ partial "post-tags.html" $post }}
                 </li>

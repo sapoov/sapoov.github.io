@@ -4,7 +4,7 @@ const scales = {
   major: [0, 2, 4, 5, 7, 9, 11],
   minor: [0, 2, 3, 5, 7, 8, 10],
 };
-const degrees = ["I", "II", "III", "IV", "V", "VI", "VII"];
+const degrees = ["i", "ii", "iii", "iv", "v", "vi", "vii"];
 const compactSuffixes = { maj7: "Δ7", "m7♭5": "ø7" };
 
 export function chordsInKey(key, sevenths = false) {

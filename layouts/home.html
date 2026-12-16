@@ -16,30 +16,28 @@
     {{ $recent := first 3 (complement $featured $posts) }}
 
     <main>
-        <h1>Name</h1>
-        <div class="section">Saaleh Poovathumkadavil</div>
-        
-        <h1>Introduction</h1>
-        <div class="section">Hello, I'm Saaleh, a Computer Science + Data Science + Mathematics student at Saint Louis University. I am interested in Software Development, Operating Systems, Data Analytics, Databases, and much more.</div>
+        <h1 class="site-name">Saaleh Poovathumkadavil</h1>
+        <p>Hello, I'm Saaleh, a Computer Science + Data Science + Mathematics student at Saint Louis University. I am interested in Software Development, Operating Systems, Data Analytics, Databases, and much more.</p>
 
-        <h1>Links</h1>
-        <dl class="section">
-            <dt>
-                <a href="https://github.com/sapoov">github</a>
-            </dt>
-            <dt>
-                <a href="https://linkedin.com/in/sapoov">linkedin</a>
-            </dt>
-        </dl>
+        <section class="home-section" aria-labelledby="links-heading">
+            <h2 id="links-heading">Links</h2>
+            <ul class="link-list" role="list">
+                <li><a href="https://github.com/sapoov">github</a></li>
+                <li><a href="https://linkedin.com/in/sapoov">linkedin</a></li>
+            </ul>
+        </section>
 
         {{ with $featured }}
         <section class="home-section" aria-labelledby="featured-heading">
             <h2 id="featured-heading">Featured</h2>
-            <ul class="featured-projects section" role="list">
+            <ul class="link-list" role="list">
                 {{ range . }}
                 <li>
                     <div class="post-list-header">
-                        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+                        <div>
+                            <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                            {{ partial "post-date.html" .Date }}
+                        </div>
                         {{ partial "post-tags.html" . }}
                     </div>
                     {{ with .Description }}<p>{{ . }}</p>{{ end }}
@@ -49,18 +47,16 @@
         </section>
         {{ end }}
 
+        {{ with $recent }}
         <section class="home-section" aria-labelledby="writing-heading">
             <h2 id="writing-heading">Recent Writing</h2>
-            {{ with $recent }}
-            <ul class="recent-posts section" role="list">
+            <ul class="link-list" role="list">
                 {{ range . }}
                 <li>
                     <div class="post-list-header">
                         <div>
                             <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-                            {{ if not .Date.IsZero }}
-                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-                            {{ end }}
+                            {{ partial "post-date.html" .Date }}
                         </div>
                         {{ partial "post-tags.html" . }}
                     </div>
@@ -68,11 +64,13 @@
                 </li>
                 {{ end }}
             </ul>
-            {{ end }}
-            <a class="all-posts" href="{{ $section.RelPermalink }}">All posts</a>
         </section>
+        {{ end }}
+        <p><a class="all-posts" href="{{ $section.RelPermalink }}">All posts</a></p>
 
-        <h1>Contact</h1>
-        <div class="section"><a href="mailto:saaleh.poovathumkadavil@slu.edu">saaleh.poovathumkadavil@slu.edu</a></div>
+        <section class="home-section" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <p><a href="mailto:saaleh.poovathumkadavil@slu.edu">saaleh.poovathumkadavil@slu.edu</a></p>
+        </section>
     </main>
 {{ end }}

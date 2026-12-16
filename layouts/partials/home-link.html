@@ -1,3 +1,6 @@
-<nav aria-label="Portfolio">
-    <a href="{{ site.Home.RelPermalink }}">home</a>
+<nav class="page-nav" aria-label="Portfolio">
+    <a href="{{ site.Home.RelPermalink }}">Home</a>
+    {{ if .IsPage }}
+    <a class="all-posts" href="{{ .CurrentSection.RelPermalink }}">All posts</a>
+    {{ end }}
 </nav>

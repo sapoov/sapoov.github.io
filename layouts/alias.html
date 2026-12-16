@@ -2,8 +2,10 @@
 <html lang="{{ .Page.Language.Lang }}">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ .Page.Title }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="stylesheet" href="{{ "base.css" | relURL }}">
     <script>
         const target = new URL(document.querySelector('link[rel="canonical"]').href);
         target.search = window.location.search;
