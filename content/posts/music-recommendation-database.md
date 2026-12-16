@@ -1,17 +1,17 @@
 ---
-title: Music Database
+title: Music Recommendation Database
 date: 2026-12-16T10:00:00-06:00
 description: Database design and implementation for a music streaming and audio features analysis platform.
 tags:
   - featured
   - project
 aliases:
-  - /blog/music-database/
+  - /blog/music-recommendation-database/
 ---
 
 > Database design and implementation for a music streaming and audio features analysis platform.
 
-github: [Music Database](https://github.com/sapoov/music-database)
+github: [Music Recommendation Database](https://github.com/sapoov/music-recommendation-database)
 
 {{< sidenote 1 >}}Maharshi Pandya. (n.d.). 🎹 Spotify Tracks Dataset [Data set]. Kaggle. [https://doi.org/10.34740/KAGGLE/DSV/4372070](https://doi.org/10.34740/KAGGLE/DSV/4372070){{< /sidenote >}}
 
