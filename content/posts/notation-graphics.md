@@ -18,13 +18,12 @@ with possibility for multiple players.
 
 In my search for a notation app to fit this bill, I have tried larger applications
 such as *MuseScore*, *Dorico*, *Sibelius*. I have also experimented with *LilyPond*,
-which is a text-to-notation program. I would like to explore *LilyPond* in this
-article.
+which is a text-to-notation program. I would like to expand on *LilyPond* a bit further.
 
 ### What LilyPond Does Well
 
 *LilyPond* excels at producing polished, consistent sheet music. It handles much
-of the engraving automatically (staff spacing, note spacing, etc.) the score 
+of the engraving automatically (staff spacing, note spacing, etc). The score 
 can look clean without extensive manual adjustment. When the layout needs change, 
 its markup language is good about precise control.
 
@@ -82,8 +81,13 @@ This led to another question,
 
 Yes, sort of.
 
-The following is the result of a simple swift program for note input using the Leland font:
+The following is a simple SwiftUI implementation for note input using the Leland font:
 
 {{< themed-image light="assets/posts/notation-graphics/notations-light.png" dark="assets/posts/notation-graphics/notations-dark.png" alt="Musical notation entered in a Swift prototype using the Leland font" >}}
 
+source: [github](https://github.com/sapoov/notations-swift-notation-example.git)
 
+This is remarkably simple and does not include accidentals, voices, or chords. However, it is a proof
+of concept in custom notation software.
+
+In a future post, I will expand further on this topic.
