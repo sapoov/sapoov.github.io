@@ -14,4 +14,13 @@
             <p><a id="post-source" href="{{ $source.RelPermalink }}">Markdown source</a></p>
         </article>
     </main>
+    {{ $posts := .CurrentSection.RegularPages.ByDate.Reverse }}
+    {{ $previous := $posts.Prev . }}
+    {{ $next := $posts.Next . }}
+    {{ if or $previous $next }}
+    <nav class="page-nav post-nav" aria-label="Post navigation">
+        {{ with $previous }}<a href="{{ .RelPermalink }}" rel="prev">Previous post</a>{{ end }}
+        {{ with $next }}<a href="{{ .RelPermalink }}" rel="next">Next post</a>{{ end }}
+    </nav>
+    {{ end }}
 {{ end }}

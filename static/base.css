@@ -136,6 +136,14 @@ time {
   margin-inline-start: auto;
 }
 
+.post-nav a[rel="next"] {
+  margin-inline-start: auto;
+}
+
+#post-source {
+  font-size: 1rem;
+}
+
 .all-posts {
   font-size: normal;
 }

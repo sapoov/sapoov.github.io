@@ -4,7 +4,6 @@ date: 2026-12-16T18:52:25-06:00
 tags:
     - music
     - notation
-draft: true
 ---
 
 What I need from a music notation application are the following:
