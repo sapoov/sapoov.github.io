@@ -16,7 +16,6 @@
                         <a href="{{ $post.RelPermalink }}" data-post="{{ $post.File.ContentBaseName }}">{{ $post.LinkTitle }}</a>
                         {{ partial "post-date.html" $post.Date }}
                     </div>
-                    {{ partial "post-tags.html" $post }}
                 </li>
                 {{ end }}
             </ol>

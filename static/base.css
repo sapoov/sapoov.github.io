@@ -193,10 +193,7 @@ hr {
 pre,
 code {
   font-family: "JetBrains Mono Nerd Font", monospace;
-}
-
-#post-content :not(pre) > code {
-  font-size: 0.80em;
+  font-size: 0.90em;
 }
 
 .themed-image img {

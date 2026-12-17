@@ -39,7 +39,6 @@
                             <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
                             {{ partial "post-date.html" .Date }}
                         </div>
-                        {{ partial "post-tags.html" . }}
                     </div>
                     {{ with .Description }}<p>{{ . }}</p>{{ end }}
                 </li>
@@ -59,7 +58,6 @@
                             <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
                             {{ partial "post-date.html" .Date }}
                         </div>
-                        {{ partial "post-tags.html" . }}
                     </div>
                     {{ with .Description }}<p>{{ . }}</p>{{ end }}
                 </li>
