@@ -2,5 +2,6 @@
     <a href="{{ site.Home.RelPermalink }}">Home</a>
     {{ if .IsPage }}
     <a class="all-posts" href="{{ .CurrentSection.RelPermalink }}">All posts</a>
+    <span id="theme-control" hidden><button class="theme-toggle" type="button">Dark mode</button></span>
     {{ end }}
 </nav>

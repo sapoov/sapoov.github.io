@@ -62,6 +62,7 @@
 html {
   background-color: var(--paper);
   font-size: 15px;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -126,8 +127,13 @@ time {
 .page-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.5em 1em;
   margin-block-end: 1em;
+}
+
+.page-nav #theme-control {
+  margin-inline-start: auto;
 }
 
 .all-posts {
@@ -194,6 +200,11 @@ pre,
 code {
   font-family: "JetBrains Mono Nerd Font", monospace;
   font-size: 0.90em;
+}
+
+pre,
+.table-figure {
+  overflow-x: auto;
 }
 
 .themed-image img {
