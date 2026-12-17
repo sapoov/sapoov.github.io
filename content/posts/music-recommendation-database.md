@@ -35,7 +35,7 @@ Once the catalog was in SQLite, we generated 1,000 simulated users and 79,743 pl
 
 The following is the entity relation diagram of the final database:
 
-{{< pdf src="/assets/posts/music-database/erdiagram.pdf" title="Music Database ER Diagram" >}}
+{{< themed-image light="assets/posts/music-database/erdiagram-light.svg" dark="assets/posts/music-database/erdiagram-dark.svg" alt="Music database ER diagram showing tracks linked to albums, audio features, artists through track_artist, genres through track_genre, and users through play." >}}
 
 ### Use Cases
 

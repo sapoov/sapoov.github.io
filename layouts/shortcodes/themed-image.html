@@ -1,0 +1,5 @@
+{{ $alt := .Get "alt" }}
+<p class="themed-image">
+    <img class="themed-image-light" src="{{ .Get "light" | relURL }}" alt="{{ $alt }}">
+    <img class="themed-image-dark" src="{{ .Get "dark" | relURL }}" alt="{{ $alt }}">
+</p>
